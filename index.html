@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VIDA LOKA</title>
+<style>
+body {
+  margin: 0;
+  background: #101820;
+  color: white;
+  font-family: Arial;
+  text-align: center;
+}
+h1 { color: #20dc83; }
+canvas {
+  background: #303b35;
+  width: 95%;
+  max-width: 500px;
+  border: 3px solid #20dc83;
+}
+button {
+  padding: 14px;
+  margin: 8px;
+  background: #20dc83;
+  border: 0;
+  border-radius: 8px;
+  font-weight: bold;
+}
+</style>
+</head>
+<body>
+
+<h1>VIDA LOKA</h1>
+<p>Bem-vindo à cidade!</p>
+<p>Missão: explore a cidade e pegue as moedas.</p>
+
+<canvas id="game" width="350" height="450"></canvas>
+
+<div>
+<button onclick="move(0,-15)">⬆️</button><br>
+<button onclick="move(-15,0)">⬅️</button>
+<button onclick="move(15,0)">➡️</button><br>
+<button onclick="move(0,15)">⬇️</button>
+</div>
+
+<p id="score">Moedas: 0</p>
+
+<script>
+const canvas = document.getElementById("game");
+const ctx = canvas.getContext("2d");
+
+let x = 175, y = 225, coins = 0;
+let cx = 70, cy = 100;
+
+function draw() {
+ ctx.clearRect(0,0,350,450);
+
+ ctx.fillStyle = "#555";
+ ctx.fillRect(0,180,350,90);
+ ctx.fillRect(130,0,90,450);
+
+ ctx.fillStyle = "#20dc83";
+ ctx.fillRect(x-12,y-12,24,24);
+
+ ctx.fillStyle = "gold";
+ ctx.beginPath();
+ ctx.arc(cx,cy,9,0,Math.PI*2);
+ ctx.fill();
+}
+
+function move(dx,dy) {
+ x = Math.max(15,Math.min(335,x+dx));
+ y = Math.max(15,Math.min(435,y+dy));
+
+ if(Math.hypot(x-cx,y-cy)<25) {
+  coins++;
+  cx = 20+Math.random()*310;
+  cy = 20+Math.random()*410;
+  document.getElementById("score").innerText =
+   "Moedas: "+coins;
+ }
+ draw();
+}
+
+draw();
+</script>
+</body>
+</html>
